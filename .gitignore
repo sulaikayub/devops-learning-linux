@@ -1,0 +1,10 @@
+# Ignore any passwords or secret files
+*password*
+*secret*
+*.pem*
+*.key*
+
+# Ignore OS-generated junk files
+Thumbs.db
+Desktop.ini
+.DS_Store
