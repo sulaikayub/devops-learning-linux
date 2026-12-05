@@ -1,27 +1,27 @@
 ## Bandit Level 0 --> Level 1
 
-**Challenge:** After connecting to the game, read a file named "readme"
+**Challenge:** After connecting to the game, read a file named "readme".
 
 **Solution:** cat readme
 
 
 ## Bandit Level 1 --> Level 2
 
-**Challenge:** 	Read a file named "-" located in the home directory
+**Challenge:** 	Read a file named "-" located in the home directory.
 
 **Solution:** 	cat ./-
 
 
 ## Bandit Level 2 --> Level 3
 
-**Challenge:** 	Read a file named "--spaces in this filename--" located in the home directory
+**Challenge:** 	Read a file named "--spaces in this filename--" located in the home directory.
 
 **Solution:** 	cat "./--spaces in this filename--"
 
 
 ## Bandit Level 3 --> Level 4
 
-**Challenge:** 	Read a hidden file in the inhere directory
+**Challenge:** 	Read a hidden file in the inhere directory.
 
 **Solution:** 	ls -a
 		cat "...Hiding-From-You"
@@ -29,7 +29,7 @@
 
 ## Bandit Level 4 --> Level 5
 
-**Challenge:** Read the only human-readable file in the inhere directory
+**Challenge:** Read the only human-readable file in the inhere directory.
 
 **Solution:** 	file ./* 
 		cat "./-file07"
@@ -57,27 +57,56 @@
 
 ## Bandit Level 7 --> Level 8
 
-**Challenge:** 	Find the password in the file located next to the word "millionth"
+**Challenge:** 	Find the password in the file located next to the word "millionth".
 
 **Solution:** 	grep -w millionth data.txt
 
 
 ## Bandit Level 8 --> Level 9
 
-**Challenge:** 	Find the password in the file that contains the line of text that occurs only once
+**Challenge:** 	Find the password in the file that contains the line of text that occurs only once.
 
 **Solution:** 	sort data.txt | uniq -u
 
 
 ## Bandit Level 9 --> Level 10
 
-**Challenge:** 	Find the password located near one of the few human-readable strings, preceded by several "=" characters
+**Challenge:** 	Find the password located near one of the few human-readable strings, preceded by several "=" characters.
 
 **Solution:** 	strings data.txt | grep ===
 
 
 ## Bandit Level 10 --> Level 11
 
-**Challenge:** 	Find the password located in a file called data.txt which contains base64 encoded data
+**Challenge:** 	Find the password located in a file called data.txt which contains base64 encoded data.
 
 **Solution:** 	base64 -d data.txt
+
+
+## Bandit Level 11 --> Level 12
+
+**Challenge:** Find the password stored in the data.txt file, where all lowercase and uppercase letters have been rotated by 13 positions.
+
+**Solution:** cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
+
+## Bandit Level 12 --> Level 13
+
+**Challenge:** Find the password stored in data.txt, which is a hexdump of a file that has been repeatedly compressed.
+
+**Solution:** mktemp -d
+cp data.txt /tmp/<temp_dir>/
+cd /tmp/<temp_dir>
+xxd -r data.txt > data.gz
+# Repeatedly check with file and unpack until ASCII text:
+# - gzip:  mv  .gz && gunzip .gz
+# - bzip2: bunzip2 
+# - tar:   tar -xf 
+cat data8
+
+
+## Bandit Level 13 --> Level 14
+
+**Challenge:** Obtain the private SSH key that can only be read by user bandit14
+
+**Solution:** 
