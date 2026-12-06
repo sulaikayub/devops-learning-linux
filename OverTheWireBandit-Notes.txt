@@ -1,27 +1,27 @@
 ## Bandit Level 0 --> Level 1
 
-**Challenge:** After connecting to the game, read a file named "readme".
+**Challenge:** After connecting to the game, read a file named "readme"
 
 **Solution:** cat readme
 
 
 ## Bandit Level 1 --> Level 2
 
-**Challenge:** 	Read a file named "-" located in the home directory.
+**Challenge:** 	Read a file named "-" located in the home directory
 
 **Solution:** 	cat ./-
 
 
 ## Bandit Level 2 --> Level 3
 
-**Challenge:** 	Read a file named "--spaces in this filename--" located in the home directory.
+**Challenge:** 	Read a file named "--spaces in this filename--" located in the home directory
 
 **Solution:** 	cat "./--spaces in this filename--"
 
 
 ## Bandit Level 3 --> Level 4
 
-**Challenge:** 	Read a hidden file in the inhere directory.
+**Challenge:** 	Read a hidden file in the inhere directory
 
 **Solution:** 	ls -a
 		cat "...Hiding-From-You"
@@ -29,7 +29,7 @@
 
 ## Bandit Level 4 --> Level 5
 
-**Challenge:** Read the only human-readable file in the inhere directory.
+**Challenge:** Read the only human-readable file in the inhere directory
 
 **Solution:** 	file ./* 
 		cat "./-file07"
@@ -57,56 +57,107 @@
 
 ## Bandit Level 7 --> Level 8
 
-**Challenge:** 	Find the password in the file located next to the word "millionth".
+**Challenge:** 	Find the password in the file located next to the word "millionth"
 
 **Solution:** 	grep -w millionth data.txt
 
 
 ## Bandit Level 8 --> Level 9
 
-**Challenge:** 	Find the password in the file that contains the line of text that occurs only once.
+**Challenge:** 	Find the password in the file that contains the line of text that occurs only once
 
 **Solution:** 	sort data.txt | uniq -u
 
 
 ## Bandit Level 9 --> Level 10
 
-**Challenge:** 	Find the password located near one of the few human-readable strings, preceded by several "=" characters.
+**Challenge:** 	Find the password located near one of the few human-readable strings, preceded by several "=" characters
 
 **Solution:** 	strings data.txt | grep ===
 
 
 ## Bandit Level 10 --> Level 11
 
-**Challenge:** 	Find the password located in a file called data.txt which contains base64 encoded data.
+**Challenge:** 	Find the password located in a file called data.txt which contains base64 encoded data
 
 **Solution:** 	base64 -d data.txt
 
 
 ## Bandit Level 11 --> Level 12
 
-**Challenge:** Find the password stored in the data.txt file, where all lowercase and uppercase letters have been rotated by 13 positions.
+**Challenge:** Find the password stored in the data.txt file, where all lowercase and uppercase letters have been rotated by 13 positions
 
 **Solution:** cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 
 
 ## Bandit Level 12 --> Level 13
 
-**Challenge:** Find the password stored in data.txt, which is a hexdump of a file that has been repeatedly compressed.
+**Challenge:** Find the password stored in data.txt, which is a hexdump of a file that has been repeatedly compressed
 
 **Solution:** mktemp -d
 cp data.txt /tmp/<temp_dir>/
 cd /tmp/<temp_dir>
 xxd -r data.txt > data.gz
 # Repeatedly check with file and unpack until ASCII text:
-# - gzip:  mv  .gz && gunzip .gz
-# - bzip2: bunzip2 
-# - tar:   tar -xf 
+# - gzip: mv <file> <file>.gz && gunzip <file>.gz
+# - bzip2: bunzip2 <file>
+# - tar: tar -xf <file>
 cat data8
 
 
 ## Bandit Level 13 --> Level 14
 
-**Challenge:** Obtain the private SSH key that can only be read by user bandit14
+**Challenge:** Obtain the private SSH key as bandit13 and use it to log in as bandit14
 
-**Solution:** 
+**Solution:** scp -P 2220 bandit13@bandit.labs.overthewire.org:sshkey.private .
+chmod 600 sshkey.private
+ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
+cat /etc/bandit_pass/bandit14
+
+
+## Bandit Level 14 --> Level 15
+
+**Challenge:** Obtain the password by submitting the current password to port 30000 on localhost
+
+**Solution:** echo "password" | nc localhost 30000
+
+
+## Bandit Level 15 --> Level 16
+
+**Challenge:** Retrieve the password by submitting the current password to port 30001 on localhost using SSL/TLS encryption
+
+**Solution:** echo "password" | openssl s_client -connect localhost:30001 -quiet
+
+
+## Bandit Level 16 --> Level 17
+
+**Challenge:** Retrieve the credentials for the next level by submitting the current password to a port on localhost in the range 31000 to 32000
+
+**Solution:** nmap -p 31000-32000 localhost
+nmap -sV -p 31046,31518,31691,31790,31960 localhost
+echo "password" | openssl s_client -connect localhost:31790 -quiet
+
+
+## Bandit Level 17 --> Level 18
+
+**Challenge:** Locate the password that is in the file passwords.new and is the only one with a line changed between the passwords.new and passwords.old files
+
+**Logging into bandit17:** nano /root/bandit17.key [paste OPENSSH PRIVATE KEY]
+chmod 600 /root/bandit17.key
+ssh -i /root/bandit17.key bandit17@bandit.labs.overthewire.org -p 2220
+
+**Solution:** diff passwords.old passwords.new
+
+
+## Bandit Level 18 --> Level 19
+
+**Challenge:** Find the password located in the readme file in the home directory, without getting logged out due to a modified .bashrc when logging in with SSH
+
+**Solution:** ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme
+
+
+## Bandit Level 19 --> Level 20
+
+**Challenge:** Read the password located in /etc/bandit_pass after using the setuid binary
+
+**Solution:** ./bandit20-do cat /etc/bandit_pass/bandit20
